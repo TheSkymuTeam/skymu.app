@@ -4,7 +4,7 @@ This repository holds our website, as seen at https://www.skymu.app. A major rew
 
 [Here is a list](LICENSE-LIB.md) of third-party software used in this website. Copyright notices and licenses are preserved.
 
-<img width="1511" height="1042" alt="Skymu Website" src="https://github.com/user-attachments/assets/a8b8bfba-1eec-429b-a739-bd0a0b69239e"/>
+<img width="1540" height="1160" alt="Skymu Website" src="https://github.com/user-attachments/assets/a78280f4-8803-4bdf-993b-e4a43a1b4fa4" />
 
 ## Browser compatibility
 * Google Chrome 1.0 and above.
