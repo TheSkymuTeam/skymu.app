@@ -1,0 +1,10 @@
+{% if s.added or s.priority or s.assigned_to %}
+<p class="suggestion-status">
+  {% if s.added %}
+  <span class="tag tag-added">Added{{ s.added_version ? ' in ' ~ s.added_version : '' }}</span>
+  {% elseif s.priority %}
+  <span class="tag tag-{{ s.priority|replace({' ': '-'}) }}">{{ s.priority|capitalize }}</span>
+  {% endif %}
+  {% if s.assigned_to %}<span class="suggestion-assignee">Assigned to {{ s.assigned_to }}</span>{% endif %}
+</p>
+{% endif %}

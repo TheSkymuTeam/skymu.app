@@ -1,0 +1,8 @@
+<div class="suggestion" id="s{{ s.id }}">
+  <h3><a href="suggestions/{{ s.id }}">{{ s.title }}</a></h3>
+  <p class="suggestion-meta">Suggested by <strong>{{ s.suggestor }}</strong>{% if s.team %} <span class="tag tag-team">Team</span>{% endif %} on <time datetime="{{ s.datetime }}">{{ s.date }}</time></p>
+  {% include "suggestions-status.html.twig" %}
+  <p class="suggestion-body">{{ s.body }}</p>
+  {% include "suggestions-votes.html.twig" with {from: 'list', my_vote: my_votes[s.id]|default(0)} %}
+  <p class="suggestion-comments"><a href="suggestions/{{ s.id }}#comments">{{ s.comment_count }} {{ s.comment_count == 1 ? 'comment' : 'comments' }}</a></p>
+</div>

@@ -1,0 +1,64 @@
+{% extends "page.html.twig" %}
+
+{% set page = ad.name %}
+
+{% set content %}
+<p><a href="ads">&larr; All ad submissions</a></p>
+
+{% if submitted %}
+<div class="notice">Thanks! Your ad has been submitted and is waiting for review by the Skymu Team.</div>
+{% endif %}
+
+<h1 class="suggestion-title">{{ ad.name }}</h1>
+<p class="suggestion-meta">By <strong>{{ ad.creator }}</strong>{% if ad.team %} <span class="tag tag-team">Team</span>{% endif %} &middot; submitted <time datetime="{{ ad.datetime }}">{{ ad.date }}</time></p>
+{% include "ads-flairs.html.twig" %}
+<p class="suggestion-meta">Links to: <a href="{{ ad.link }}" rel="nofollow noopener noreferrer" target="_blank">{{ ad.link }}</a></p>
+{% include "ads-previews.html.twig" %}
+{% if ad.notes %}<p class="suggestion-body">{{ ad.notes }}</p>{% endif %}
+{% include "ads-votes.html.twig" with {from: 'view', sort: 'top', status: ''} %}
+
+<h2 id="comments">Comments ({{ comments|length }})</h2>
+
+{% if commented %}
+<div class="notice">Your comment has been added.</div>
+{% endif %}
+
+{% for c in comments %}
+<div class="suggestion">
+  <p class="suggestion-meta"><strong>{{ c.name }}</strong>{% if c.team %} <span class="tag tag-team">Team</span>{% endif %} on <time datetime="{{ c.datetime }}">{{ c.date }}</time></p>
+  <p class="suggestion-body">{{ c.body }}</p>
+</div>
+{% else %}
+<p>No comments yet.</p>
+{% endfor %}
+
+<h3>Add a comment</h3>
+
+{% if errors %}
+<div class="notice" role="alert">
+  {% for error in errors %}<div>{{ error }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<form class="suggestion-form" action="ads/{{ ad.id }}" method="post" accept-charset="UTF-8">
+  <p>
+    <label for="name">Your name</label>
+    <input class="directory-textbox" type="text" id="name" name="name" value="{{ form.name }}" maxlength="{{ limits.name }}" required>
+  </p>
+  <p>
+    <label for="body">Comment</label>
+    <textarea class="directory-textbox" id="body" name="body" rows="5" maxlength="{{ limits.body }}" required>{{ form.body }}</textarea>
+  </p>
+  {% if csrf %}
+  <p>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label><input type="checkbox" name="team" value="1"{{ asTeam ? ' checked' }}> Post as team member</label>
+  </p>
+  {% endif %}
+  <p class="suggestion-trap" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </p>
+  <p><input class="directory-button" type="submit" value="Post comment"></p>
+</form>
+{% endset %}

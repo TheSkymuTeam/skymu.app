@@ -1,8 +1,6 @@
 # About Skymu and FAQ
 
-We get a lot of questions, and we got a lot of answers. Learn all about it!
-
-## So, what is Skymu?
+## What is Skymu?
 
 This is a question that we've had many different answers to over the period of the Skymu project. As of now, Skymu is a piece of software that is very interesting both on the outside and on the inside.
 
@@ -12,7 +10,7 @@ This is a question that we've had many different answers to over the period of t
 
 ## Is Skymu monetized?
 
-No, Skymu has never been monetized and the project does not accept donations anymore. If you see anyone claiming they represent Skymu while asking for money, they are a fraud. Any donation pages you find are outdated and you should not contribute anything there.
+No, Skymu has never been monetized and never will be. Donations are simply a way to thank the developers for their work: you will be thanked for your donation on the Discord server. Donations do not confer any reward in the Skymu client itself, as it is completely free and open-source.
 
 ## Does Skymu profit off the community ads?
 
@@ -20,7 +18,7 @@ No, we don't make any money off of those and neither does anybody else (they're 
 
 ## What platforms does Skymu run on?
 
-Skymu natively supports Windows Vista and above. However, you can run Skymu Legacy on Windows XP via EAZY BLACK's custom Skymu wrapper, and you can run the standard Skymu on macOS and Linux using WINE. And no, we don't plan to add native support for any of these platforms as they are fundamentally incompatible with our architecture.
+Skymu natively supports Windows 7 SP1 and above, macOS 10.13 High Sierra and above, and reasonably modern Linux distributions. However, you can run Skymu on Windows Vista (XP support is planned) via EAZY BLACK's custom Skymu wrapper.
 
 ## Is Skymu safe to use?
 
@@ -28,5 +26,5 @@ Skymu is free and open-source software, therefore you are free to review its cod
 
 ## Does Skymu collect or sell my data?
 
-No, we do not retain or sell user data in any way, shape, or form. There is an opt-in (meaning you have to manually consent) feature that publishes connection data (such as the build of Skymu you're using, and your username) on Skymu's public user directory (https://skymu.app/users), but it is completely optional, free for anybody to view, and the data displayed there is never retained by us or any other service after you disconnect.
+No, we do not retain or sell user data in any way, shape, or form. There is an opt-in (meaning you have to manually consent) feature that publishes connection data (such as the build of Skymu you're using, and your username) on Skymu's public user directory (https://skymu.app/users), but it is completely optional, free for anybody to view, and the data displayed there is never sold or maliciously used.
 

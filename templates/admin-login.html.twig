@@ -1,0 +1,28 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Admin login" %}
+
+{% set content %}
+<h1>Admin login</h1>
+
+{% if error %}
+<div class="notice" role="alert">{{ error }}</div>
+{% endif %}
+
+<form class="suggestion-form" action="{{ action == 'admin' ? 'admin/' : action starts with 'admin/release/' ? 'admin/release' : action }}" method="post">
+  <input type="hidden" name="action" value="login">
+  <p>
+    <label for="username">Username</label>
+    <input class="directory-textbox" type="text" id="username" name="username" maxlength="50" autocomplete="username" autocapitalize="none" required autofocus>
+  </p>
+  <p>
+    <label for="password">Password</label>
+    <input class="directory-textbox" type="password" id="password" name="password" autocomplete="current-password" required>
+  </p>
+  <p><input class="directory-button" type="submit" value="Log in"></p>
+</form>
+{% endset %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}

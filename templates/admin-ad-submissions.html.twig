@@ -1,0 +1,69 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Ad submissions" %}
+
+{% set content %}
+<h1>Ad submissions</h1>
+
+{% if done %}<div class="notice">{{ done }}</div>{% endif %}
+{% if error %}<div class="notice" role="alert">{{ error }}</div>{% endif %}
+
+{% include "admin-nav.html.twig" %}
+
+<p class="suggestion-filter">
+  {% for key, label in {unreviewed: 'Unreviewed', approved: 'Approved', denied: 'Denied'} %}
+  <a href="admin/ad-submissions?status={{ key }}"{% if filter == key %} class="current"{% endif %}>{{ label }} ({{ counts[key]|default(0) }})</a>
+  {% endfor %}
+  <a href="ads">View public page</a>
+</p>
+
+{% for ad in ads %}
+<div class="suggestion">
+  <h3>{{ ad.name }}</h3>
+  <p class="suggestion-meta">By <strong>{{ ad.creator }}</strong>{% if ad.team %} <span class="tag tag-team">Team</span>{% endif %} &middot; submitted {{ ad.date }} &middot; &#9650; {{ ad.upvotes }} &#9660; {{ ad.downvotes }}</p>
+  {% include "ads-flairs.html.twig" %}
+  <p class="suggestion-meta">Link: {% if ad.link starts with 'http' %}<a href="{{ ad.link }}" rel="nofollow noopener noreferrer" target="_blank">{{ ad.link }}</a>{% else %}{{ ad.link }}{% endif %}</p>
+  {% if ad.status == 'approved' %}<p class="suggestion-meta">{{ ad.live ? 'Currently in list.json.' : 'Not currently in list.json (removed in the ads manager).' }}</p>{% endif %}
+  {% include "ads-previews.html.twig" %}
+  {% if ad.notes %}<p class="suggestion-body">{{ ad.notes }}</p>{% endif %}
+
+  <form class="suggestion-admin" action="admin/ad-submissions?status={{ filter }}&amp;p={{ current }}" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="id" value="{{ ad.id }}">
+    {% if ad.status != 'approved' %}<button type="submit" name="action" value="approve">Approve</button>{% endif %}
+    {% if ad.status != 'denied' %}<button type="submit" name="action" value="deny"{% if ad.status == 'approved' %} onclick="return confirm('Deny this ad? It will be removed from list.json and its images deleted from /ads.');"{% endif %}>{{ ad.status == 'approved' ? 'Revoke and deny' : 'Deny' }}</button>{% endif %}
+    <button type="submit" name="action" value="delete" onclick="return confirm('Delete this submission for good?{{ ad.status == 'approved' ? ' The live ad stays in list.json; remove it in the ads manager.' : '' }}');">Delete</button>
+  </form>
+
+  {% if ad.comments %}
+  <details>
+    <summary>Comments ({{ ad.comments|length }})</summary>
+    {% for c in ad.comments %}
+    <form class="suggestion-admin" action="admin/ad-submissions?status={{ filter }}&amp;p={{ current }}" method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="id" value="{{ ad.id }}">
+      <input type="hidden" name="comment_id" value="{{ c.id }}">
+      <p class="suggestion-meta"><strong>{{ c.name }}</strong>{% if c.team %} <span class="tag tag-team">Team</span>{% endif %} on {{ c.date }}</p>
+      <p class="suggestion-body">{{ c.body }}</p>
+      <button type="submit" name="action" value="delete_comment" onclick="return confirm('Delete this comment for good?');">Delete comment</button>
+    </form>
+    {% endfor %}
+  </details>
+  {% endif %}
+</div>
+{% else %}
+<p>Nothing here.</p>
+{% endfor %}
+
+{% if pages > 1 %}
+<p>
+  {% if current > 1 %}<a href="admin/ad-submissions?status={{ filter }}&amp;p={{ current - 1 }}">&larr; Newer</a> &nbsp;{% endif %}
+  Page {{ current }} of {{ pages }}
+  {% if current < pages %}&nbsp; <a href="admin/ad-submissions?status={{ filter }}&amp;p={{ current + 1 }}">Older &rarr;</a>{% endif %}
+</p>
+{% endif %}
+{% endset %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}

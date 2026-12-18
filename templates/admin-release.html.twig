@@ -1,0 +1,114 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Releases" %}
+
+{% set content %}
+<h1>Releases</h1>
+
+{% include "admin-nav.html.twig" %}
+
+{% if flash %}<div class="notice">{{ flash }}</div>{% endif %}
+{% if errors %}
+<div class="notice" role="alert">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>
+{% endif %}
+
+{% if not configured %}
+<p>One-time setup: press the button, then confirm on GitHub. After that, install the app on the Skymu repository when GitHub asks. This needs an owner of the organization.</p>
+<form action="{{ setup.action }}" method="post">
+  <input type="hidden" name="manifest" value="{{ setup.manifest }}">
+  <p><button class="directory-button" type="submit">Set up GitHub sign-in</button></p>
+</form>
+{% elseif not github %}
+<p>Sign in with a GitHub account that has write access to {{ repo }}.</p>
+<form action="admin/release" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p><button class="directory-button" type="submit" name="action" value="connect">Sign in with GitHub</button></p>
+  <p><a href="{{ install }}">Install the app</a> (only needed once) &nbsp;
+    <button type="submit" name="action" value="forget_app" onclick="return confirm('Forget the GitHub app and set it up again?');">Reset GitHub sign-in</button></p>
+</form>
+{% else %}
+<form action="admin/release" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p>Signed in to GitHub as <strong>{{ github.login }}</strong>. <button type="submit" name="action" value="disconnect">Sign out of GitHub</button></p>
+</form>
+
+{% if edit %}
+<h2>Edit release {{ edit.tag_name }}</h2>
+<p><a href="admin/release">&larr; New release</a></p>
+<form class="suggestion-form" action="admin/release?edit={{ edit.id }}" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="id" value="{{ edit.id }}">
+  <input type="hidden" name="tag_name" value="{{ edit.tag_name }}">
+  <p>
+    <label for="name">Release name</label>
+    <input class="directory-textbox" type="text" id="name" name="name" value="{{ edit.name }}" maxlength="200" required>
+  </p>
+  <p>
+    <label for="body">Changelog</label>
+    <textarea class="admin-editor" id="body" name="body" rows="14">
+{{ edit.body }}</textarea>
+  </p>
+  <p><label><input type="checkbox" name="prerelease" value="1"{{ edit.prerelease ? ' checked' }}> Pre-release</label></p>
+  <p><label><input type="checkbox" name="draft" value="1"{{ edit.draft ? ' checked' }}> Draft (unticking publishes it)</label></p>
+  <p><label><input type="checkbox" name="make_latest" value="1"{{ edit.make_latest ? ' checked' }}> Make this the latest release</label></p>
+  <p><button class="directory-button" type="submit" name="action" value="update" onclick="return confirm('Save these changes to the release on GitHub?');">Save changes</button></p>
+</form>
+{% else %}
+<h2>New release</h2>
+<form class="suggestion-form" action="admin/release" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p>
+    <label for="name">Release name</label>
+    <input class="directory-textbox" type="text" id="name" name="name" value="{{ publish.name }}" maxlength="200" required>
+  </p>
+  <p>
+    <label for="tag">Version (tag)</label>
+    <input class="directory-textbox" type="text" id="tag" name="tag" value="{{ publish.tag }}" placeholder="1.0.0" required>
+  </p>
+  <p>
+    <label for="changelog">Changelog</label>
+    <textarea class="admin-editor" id="changelog" name="changelog" rows="12">
+{{ publish.changelog }}</textarea>
+  </p>
+  <p>
+    <label for="ref">Branch to build</label>
+    <input class="directory-textbox" type="text" id="ref" name="ref" value="{{ publish.ref }}" required>
+  </p>
+  <p><label><input type="checkbox" name="prerelease" value="1"{{ publish.prerelease ? ' checked' }}> Pre-release (b and rc versions are marked automatically)</label></p>
+  <p><label><input type="checkbox" name="generate_notes" value="1"{{ publish.generate_notes ? ' checked' }}> Also add GitHub's auto-generated notes</label></p>
+  <p><label><input type="checkbox" name="draft" value="1"{{ publish.draft ? ' checked' }}> Create as a draft</label></p>
+  <p><button class="directory-button" type="submit" name="action" value="publish" onclick="return confirm('Build and release this version of Skymu?');">Build and release</button></p>
+</form>
+{% endif %}
+
+<h2>Recent release runs</h2>
+<ul>
+  {% for r in runs %}
+  <li><a href="{{ r.html_url }}" target="_blank" rel="noopener">Run #{{ r.run_number }}</a>: {{ r.conclusion ?: r.status }} ({{ r.created_at|slice(0, 10) }})</li>
+  {% else %}
+  <li>No runs to show.</li>
+  {% endfor %}
+</ul>
+
+<h2>Existing releases</h2>
+<ul>
+  {% for r in releases %}
+  <li>
+    <a href="admin/release?edit={{ r.id }}">{{ r.name ?: r.tag_name }}</a> ({{ r.tag_name }})
+    {% if r.draft %}<span class="tag">Draft</span>{% endif %}
+    {% if r.prerelease %}<span class="tag tag-todo">Pre-release</span>{% endif %}
+  </li>
+  {% else %}
+  <li>No releases to show.</li>
+  {% endfor %}
+</ul>
+<p>
+  {% if page_number > 1 %}<a href="admin/release?p={{ page_number - 1 }}">&larr; Newer</a> &nbsp;{% endif %}
+  {% if releases|length == 20 %}<a href="admin/release?p={{ page_number + 1 }}">Older &rarr;</a>{% endif %}
+</p>
+{% endif %}
+{% endset %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}

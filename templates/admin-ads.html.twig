@@ -1,0 +1,60 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Ads manager" %}
+
+{% set content %}
+<h1>Ads manager</h1>
+
+{% if done %}<div class="notice">{{ done }}</div>{% endif %}
+{% if error %}<div class="notice" role="alert">{{ error }}</div>{% endif %}
+
+{% include "admin-nav.html.twig" %}
+
+{% if invalid %}
+<p>ads/list.json couldn't be read as a JSON list, so nothing can be managed until it is fixed.</p>
+{% else %}
+<p>{{ entries|length }} {{ entries|length == 1 ? 'ad' : 'ads' }} in list.json. Disabled ads stay in the list but aren't shown.</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Preview</th>
+      <th>Name</th>
+      <th>Creator</th>
+      <th>Format</th>
+      <th>Sizes</th>
+      <th>Link</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in entries %}
+    <tr>
+      <td data-label="Preview">{% if e.preview %}<img class="ad-thumb" src="{{ e.preview }}" alt="" loading="lazy">{% endif %}</td>
+      <td data-label="Name">{{ e.name }}</td>
+      <td data-label="Creator">{{ e.creator }}</td>
+      <td data-label="Format">{{ e.format }}</td>
+      <td data-label="Sizes">{{ e.sizes|join(', ') }}</td>
+      <td data-label="Link">{% if e.link starts with 'http' %}<a href="{{ e.link }}" rel="nofollow noopener noreferrer" target="_blank">{{ e.link }}</a>{% else %}{{ e.link }}{% endif %}</td>
+      <td data-label="Status"><span class="tag {{ e.enabled ? 'tag-approved' : 'tag-denied' }}">{{ e.enabled ? 'Enabled' : 'Disabled' }}</span></td>
+      <td data-label="Actions">
+        <form action="admin/ads" method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="name" value="{{ e.name }}">
+          <button type="submit" name="action" value="{{ e.enabled ? 'disable' : 'enable' }}">{{ e.enabled ? 'Disable' : 'Enable' }}</button>
+          <button type="submit" name="action" value="delete" onclick="return confirm('Delete this ad and its image files for good?');">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No ads in list.json.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endset %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}

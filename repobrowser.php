@@ -16,6 +16,9 @@ $twig = new Environment(new FilesystemLoader(__DIR__ . "/templates"), [
     "cache" => false
 ]);
 
+require __DIR__ . "/styleselect.php";
+$twig->addGlobal("style", choose_style(__DIR__ . "/css"));
+
 function fail($code)
 {
     http_response_code($code);

@@ -1,0 +1,13 @@
+<form action="{{ action|default('admin/') }}" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p class="suggestion-filter">
+    <a href="admin/">Admin home</a>
+    <a href="admin/suggestions">Suggestions</a>
+    <a href="admin/ad-submissions">Ad submissions</a>
+    <a href="admin/ads">Ads manager</a>
+    <a href="admin/page-editor">Page editor</a>
+    <a href="admin/release">Releases</a>
+    <a href="admin/user-logs">User logs</a>
+    <button type="submit" name="action" value="logout">Log out {{ admin_user }}</button>
+  </p>
+</form>

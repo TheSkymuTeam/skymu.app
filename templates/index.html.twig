@@ -1,90 +1,110 @@
 {% extends "base.html.twig" %}
 
-{% block title %}
-Skymu
+{% block title %}Skymu{% endblock %}
+
+{% block sky %}
+<!-- hero -->
+<div id="hero">
+    <div id="hero-inner">
+        <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="images/{{ hero_dark }}">
+            <img src="images/{{ hero_default }}" alt="Screenshot of Skymu">
+        </picture>
+
+        <h1>Skype, reimagined for the modern era. Meet Skymu.</h1>
+        <p>It looks just like the classic program you love, but connects to all the new platforms your friends are on.</p>
+
+        <div class="hero-buttons">
+            {% if download_label %}
+            <button type="button" class="hero-button" onclick="location.href='download';">
+                {{ download_label }}
+            </button>
+            {% endif %}
+            <button type="button" class="hero-button{% if download_label %} hero-button-alt{% endif %}" onclick="location.href='downloads';">
+                All downloads
+            </button>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block content %}
-   
-      <!-- hero -->
-      <div id="hero">
-         <div id="hero-inner">
-            <h1>Skype, reimagined for the modern era. Meet Skymu.</h1>
-            <img src="images/client.png" alt="Screenshot of Skymu">
-            <p>It looks just like the classic program you love, but connects to all the new platforms your friends are on.</p>
-            <button type="button" class="hero-button" onclick="location.href='download';">
-            Download for Windows
-            </button>
-            <button type="button" class="hero-button" onclick="location.href='discord';">
-            Join the Discord server
-            </button>
-         </div>
-      </div>
-      <!-- user directory search -->
-      <div id="searchbar">
-         <div id="searchbar-inner">
-            <h3>Search for other people on Skymu</h3>
-            <p>Skymu connects to multiple popular messaging platforms. Search through a list of everybody connected to Skymu, on any platform, at any given time.</p>
-            <form class="searchbox-form" onsubmit="location.href='/userver/search?q=' + encodeURIComponent(this.username.value); return false;">
-                <input class="directory-textbox" type="text" name="username" maxlength="100" value="">
-                <input class="directory-button" type="submit" value="Search the directory">
-            </form>
-         </div>
-      </div>
-      <!-- main -->
-      <div id="wrap">
-         <h2>So what <i>does</i> Skymu support, anyway?</h2>
-         <div class="features">
-		    <div class="feature-block">
-               <h3><a href="wiki/features#messaging">Instant messaging</a></h3>
-               <p>The pinnacle of text-based communication. Like Pidgin, Skymu supports multiple different messaging services in the form of protocol plugins. Unlike Pidgin, our plugin architecture was built from the ground up for modern protocols, with native support for message editing and deletion, server and channel structures, reply threading, asynchronous tasks, and modern authentication flows. Discord, Matrix, Tox, and Chat Completions are officially supported at this time.</p>
-            </div>
-			<div class="feature-block">
-               <h3><a href="wiki/features#messaging">Skype themes</a></h3>
-               <p>As you can likely tell, we are enthusiasts with a great appreciation for the style of classic Skype. Many similiar projects pick a single theme and run with it, but not Skymu: our client can be styled after three different eras of Skype (4, 5, and 6) with extreme care and precision given to the accuracy of the theme. An expiremental Skype 7 theme is also being tested out.</p>
-            </div>
-            <div class="feature-block">
-               <h3><a href="wiki/features#voice">Voice calling</a></h3>
-               <p>A feature that gained Skype 300 million active users. The same plugins that connect Skymu to a specific service for messaging also do so with calling, something not supported by any multiprotocol client until now. You can chat up and call your Discord friends using Skymu's Discord plugin and have the entire experience look and work exactly like Skype did in the early 2010s.</p>
-            </div>
-			<div class="feature-block">
-               <h3><a href="wiki/features#windows">Windows XP and Vista</a></h3>
-               <p>Steve Jobs' father told him that a great carpenter finishes the back of a cabinet beautifully, even though barely anyone will see it: the craftsman will always know it is there. In the same spirit, Skymu was made to be a native Windows program, not a web-based or Electron app, and is compatible with Windows Vista and above - but this wasn't quite enough for us, so we made a wrapper that allows Skymu to run on Windows XP SP3 (the minimum OS version of Skype 4.0+), fully functional.</p> 
-            </div>
-            <div class="feature-block">
-               <h3><a href="wiki/features#compatibility">Backwards compatiblity</a></h3>
-               <p>Skymu doesn't just look like Skype. It also acts like Skype (no, Microsoft, this does not mean we reverse engineered the program). You can import your Skymu message database into Skype message history reader tools, or even Skype itself, because they use the same format. You can use Skype language files to localize Skymu, because they use the same format. You can swap configuration files between Skype and Skymu, because they use the same format. You get the point.</p> 
-            </div>
-         </div>
-         <h2>I'm impressed. Anything else I should know?</h2>
-         <div class="features">
-            <div class="feature-block">
-               <h3><a href="wiki/features#call-phones-bt">Calling phone numbers</a></h3>
-               <p>Also called SkypeOut, this is probably the most famous feature of Skype and is the top priority on our long-term roadmap. It would be odd if we didn't plan to add something similiar, right? We plan to bake support for Vonage, Google Voice, and other SIP servers into the application.</p>
-            </div>
-            <div class="feature-block">
-               <h3><a href="discord">Join the community</a></h3>
-               <p>Skymu has a decently sized community, with more than 1,000 members on Discord. As Skymu is open-source software, many members of the community are also contributors to Skymu - if not to the code, then to ideas, testing, and design. We welcome anyone who  enjoys Skymu, wants to learn about it, is thinking about adding a feature, or just wants to talk with some friendly people. Join by clicking the title of this section or the Discord link in the header.</p>
-            </div>
-            <div class="feature-block">
-               <h3><a href="repository">Fully open-source</a></h3>
-               <p>The Skymu application, plugins, API, additional compoents, and even this very website are completely open-source, licensed under the Apache License 2.0. The Yggdrasil API and Bifrost networking library are LGPL 2.1 licensed. Anyone can contribute to the source code and improve Skymu; yes, even you!</p>
-            </div>
-         </div>
-		 
-         <!-- These links don't actually redirect to any tutorials, they're from the old 
-		 site but never worked there either. Commenting out until tutorials are added (TODO)
-		 
-		 <h2>Getting started</h2>
-         <ul class="tuts">
+<!-- user directory search -->
+<div id="searchbar">
+    <div id="searchbar-inner">
+        <h3>Search for other people on Skymu</h3>
+        <p>Skymu connects to multiple popular messaging platforms. Search through a list of everybody connected to Skymu, on any platform, at any given time.</p>
+
+        <form class="searchbox-form" onsubmit="location.href='/users/search?q=' + encodeURIComponent(this.username.value); return false;">
+            <input class="directory-textbox" type="text" name="username" maxlength="100" value="">
+            <input class="directory-button" type="submit" value="Search the directory">
+        </form>
+    </div>
+</div>
+
+<!-- main -->
+<div id="wrap">
+    <h2>So what <i>does</i> Skymu support, anyway?</h2>
+    <div class="features">
+        <div class="feature-block">
+            <h3>Instant messaging</h3>
+            <p>The pinnacle of text-based communication. Like Pidgin, Skymu supports multiple different messaging services in the form of protocol plugins. Unlike Pidgin, our plugin architecture was built from the ground up for modern protocols, with native support for message editing and deletion, server and channel structures, reply threading, asynchronous tasks, and modern authentication flows. Discord, Matrix, Tox, and Chat Completions are officially supported at this time.</p>
+        </div>
+
+        <div class="feature-block">
+            <h3>Skype themes</h3>
+            <p>As you can likely tell, we are enthusiasts with a great appreciation for the style of classic Skype. Many similiar projects pick a single theme and run with it, but not Skymu: our client can be styled after three different eras of Skype (4, 5, and 6) with extreme care and precision given to the accuracy of the theme. An expiremental Skype 7 theme is also being tested out.</p>
+        </div>
+
+        <div class="feature-block">
+            <h3>Voice calling</h3>
+            <p>A feature that gained Skype 300 million active users. The same plugins that connect Skymu to a specific service for messaging also do so with calling, something not supported by any multiprotocol client until now. You can chat up and call your Discord friends using Skymu's Discord plugin and have the entire experience look and work exactly like Skype did in the early 2010s.</p>
+        </div>
+
+        <div class="feature-block">
+            <h3>Windows, Mac, and Linux</h3>
+            <p>Skymu was made to be a native program, not a web-based or Electron app, and is compatible with Windows 7 and above, as well as reasonably modern versions of macOS and Linux. Although it was originally written in WPF, we ported it to Avalonia so everyone could enjoy Skymu, not just Windows users. We also plan to port Skymu to the Web soon, using Avalonia compiled to WebAssembly!</p>
+        </div>
+
+        <div class="feature-block">
+            <h3>Backwards compatiblity</h3>
+            <p>Skymu doesn't just look like Skype. It also acts like Skype. You can import your Skymu message database into Skype message history reader tools, or even Skype itself, because they use the same format. You can use Skype language files to localize Skymu, because they use the same format. You can swap configuration files between Skype and Skymu, because they use the same format. You get the point.</p>
+        </div>
+    </div>
+
+    <h2>I'm impressed. Anything else I should know?</h2>
+    <div class="features">
+        <div class="feature-block">
+            <h3>Calling phone numbers</h3>
+            <p>Also called SkypeOut, this is probably the most famous feature of Skype and is the top priority on our long-term roadmap. It would be odd if we didn't plan to add something similiar, right? We plan to bake support for Vonage, Google Voice, and other SIP servers into the application.</p>
+        </div>
+
+        <div class="feature-block">
+            <h3>Join the community</h3>
+            <p>Skymu has a decently sized community, with more than 1,000 members on Discord. As Skymu is open-source software, many members of the community are also contributors to Skymu - if not to the code, then to ideas, testing, and design. We welcome anyone who enjoys Skymu, wants to learn about it, is thinking about adding a feature, or just wants to talk with some friendly people. Join by clicking the Discord link in the header.</p>
+        </div>
+
+        <div class="feature-block">
+            <h3>Fully open-source</h3>
+            <p>Skymu is free software. The application, its plugins, and most of the code and assets in the repository are licensed under the <a href="license">GNU General Public License</a>, version 2 or any later version. The Yggdrasil API is under the MIT License so everybody can use it in their projects. Anyone can contribute to the source code and improve Skymu; yes, even you!</p>
+        </div>
+    </div>
+
+    {#
+        TODO: These links don't actually redirect to any tutorials. They're from
+        the old site, but never worked there either. Commenting out until
+        tutorials are added.
+
+        <h2>Getting started</h2>
+        <ul class="tuts">
             <li><a href="tutorials/setup">How to start using Skymu</a></li>
             <li><a href="tutorials/calling">How to make voice and video calls</a></li>
             <li><a href="tutorials/account">How to synchronize your account</a></li>
-         </ul> -->
+        </ul>
+    #}
 
-         <div class="notice">
-            <strong>No VoIP calls with Skymu.</strong> Unlike Skype, Skymu does not support virtual phone numbers or domestic/international calling.
-         </div>
-      </div>
-	  
+    <div class="notice">
+        <strong>No VoIP calls with Skymu.</strong> Unlike Skype, Skymu does not support virtual phone numbers or domestic/international calling.
+    </div>
+</div>
 {% endblock %}

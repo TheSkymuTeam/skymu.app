@@ -20,6 +20,22 @@
         "Link": "https://discord.gg/kYQz5agYtT",
         "Enabled": true
     },
+	{
+        "Name": "Austiblox",
+        "Creator": "aurorasintehsky",
+        "Format": "png",
+        "Dimensions": ["640x420", "650x90"],
+        "Link": "https://austiblox.net/",
+        "Enabled": true
+    },
+	{
+        "Name": "Spring Launcher",
+        "Creator": "blaze81",
+        "Format": "png",
+        "Dimensions": ["300x250", "640x420", "650x90"],
+        "Link": "https://spring.elguille.me/",
+        "Enabled": true
+    },
     {
         "Name": "Coca-Cola",
         "Creator": "lolguy",
@@ -31,7 +47,7 @@
     {
         "Name": "toroyachi",
         "Creator": "toroyachi",
-        "Format": "png",
+        "Format": "gif",
         "Dimensions": ["300x250", "640x420", "650x90"],
         "Link": "https://toroyachi.com/landingpage",
         "Enabled": true

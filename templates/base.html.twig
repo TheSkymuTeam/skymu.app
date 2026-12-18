@@ -7,70 +7,57 @@
 
       <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
       <meta name="description" content="A modern, open-source messaging client styled after classic versions of Skype. It supports multiple messaging protocols and services, including Discord, Matrix, and Tox.">
-      <meta name="keywords" content="pidgin, skymu, skype, skype revival, skype 2026, classic skype, 
+      <meta name="keywords" content="pidgin, skymu, skype, skype revival, skype 2026, classic skype,
       discord client, skype databases, main.db, miranda ng, libpurple">
       <meta name="robots" content="index,follow">
-      <meta name="twitter:card" content="summary_large_image"> 
+      <meta name="twitter:card" content="summary_large_image">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-      <link rel="stylesheet" href="css/master.css">
-	  <link rel="stylesheet" href="css/mobile.css">
-	  <link rel="stylesheet" href="css/dark.css">
+      <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
       {% block head %}{% endblock %}
       {% if style %}
-      <link rel="stylesheet" href="css/{{ style }}.css">
+      <link rel="stylesheet" href="/css/{{ style }}.css">
+	  {% else %}
+	  <link rel="stylesheet" href="/css/skypish.css">
       {% endif %}
       <meta property="og:type" content="website">
       <meta property="og:title" content="Skymu">
       <meta property="og:site_name" content="Skymu">
-      <meta property="og:description" content="A modern, open-source messaging client styled after classic versions of Skype. It supports multiple messaging platforms, including Discord, Matrix, and Tox.">
+      <meta property="og:description" content="A modern, open-source messaging client styled after classic Skype. It supports multiple messaging platforms, including Discord, Matrix, Chat Completions, and Tox. What are you waiting for?">
       <meta property="og:url" content="https://www.skymu.app">
-      <meta property="og:image" content="https://www.skymu.app/images/opengraph.png">
+      <meta property="og:image" content="https://www.skymu.app/images/opengraph-deco.png">
       <meta property="og:image:width" content="1594">
       <meta property="og:image:height" content="1008">
       <meta property="og:locale" content="en-US" />
    </head>
-   <body>
+   <body class="has-burger {% block body_class %}{% endblock %}">
+<div id="sky">
       <!-- top navigation -->
       <div id="topnav">
          <a href="/" id="logo">
-         <img src="images/logo.png" alt="Skymu">
+         <img src="/images/logo.png" alt="Skymu">
          </a>
+         <input type="checkbox" id="nav-toggle">
+         <label for="nav-toggle"><span></span>Menu</label>
          <div id="topnav-inner">
             <ul>
-               <li><a href="about">About</a></li>
-			   <li><a href="news">News</a></li>
-			   <li><a href="credits">Credits</a></li>
-               <li><a href="pages">All pages</a></li>
-			   <li><a href="repo">Browse repository</a></li>
-			   <li><a href="github">GitHub</a></li>
-               <li><a href="discord">Discord</a></li>
-               <li><a href="contact">Contact us</a></li>
-			   <li><a href="donate">Donate ❤️</a></li>
+               <li><a href="/about">About</a></li>
+			   <li><a href="/news">News</a></li>
+			   <li><a href="/suggestions">Suggestions</a></li>
+               <li><a href="/pages">All pages</a></li>
+			   <li><a href="/repo">View code</a></li>
+			   <li><a href="/github">GitHub</a></li>
+               <li><a href="/discord">Discord</a></li>
+               <li><a href="/contact">Contact us</a></li>
+			   <li><a href="/donate">Donate ❤️</a></li>
             </ul>
          </div>
       </div>
+	  {% block sky %}{% endblock %}
+	  </div>
 	  <!-- template area -->
-      <main>
+            <div id="main">
           {% block content %}{% endblock %}
-      </main>
-      <!-- footer -->
-      <div id="footer">
-         <strong>Skymu.app</strong>
-         <div id="footer-badges">
-            <a href="https://validator.w3.org/check?uri=referer"><img
-               src="images/badges/valid-html401-blue.png" alt="Valid HTML 4.01 Strict" height="31" width="88"></a>
-	        <a href="https://validator.w3.org/check?uri=referer"><img
-               src="images/badges/valid-css2-blue.png" alt="Valid CSS Level 2" height="31" width="88"></a>
-         </div>
       </div>
-      <div>
-         <div id="copyright">
-            &copy; 2025-2026, The Skymu Team. The Skymu name and associated Skymu logos are the intellectual property of The Skymu Team.<br>
-            Use of this website constitutes acceptance of the <a href="privacy">Privacy Policy</a>.<br>
-            Skymu is not a product of, affiliated with, or endorsed by Microsoft Corporation.
-         </div>
-      </div>
+      {% block footer %}{% include "footer.html.twig" %}{% endblock %}
    </body>
 </html>
-

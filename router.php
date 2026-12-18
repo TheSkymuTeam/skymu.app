@@ -13,14 +13,9 @@ $twig = new Environment($loader, [
     "cache" => false
 ]);
 
-$style = null;
-if (isset($_GET["style"]) && is_string($_GET["style"])
-    && preg_match('/^[A-Za-z0-9_-]+$/', $_GET["style"])
-    && is_file(__DIR__ . "/css/" . $_GET["style"] . ".css"))
-{
-    $style = $_GET["style"];
-}
-$twig->addGlobal("style", $style);
+require __DIR__ . "/platform.php";
+require __DIR__ . "/styleselect.php";
+$twig->addGlobal("style", choose_style(__DIR__ . "/css"));
 
 $markdown = new CommonMarkConverter();
 
@@ -29,11 +24,31 @@ $path = trim($path, "/");
 
 if ($path == "")
 {
-    echo $twig->render("index.html.twig");
+    $scene = ["chat", "call"][random_int(0, 1)];
+    $heroLight = "client-" . $scene . "-light.png";
+    $heroDark = "client-" . $scene . "-dark.png";
+
+    $prefersDark = ($_SERVER["HTTP_SEC_CH_PREFERS_COLOR_SCHEME"] ?? "") === "dark";
+
+    send_client_hint_headers();
+
+    $platform = detect_platform();
+
+    echo $twig->render("index.html.twig", [
+        "hero_light"     => $heroLight,
+        "hero_dark"      => $heroDark,
+        "hero_default"   => $prefersDark ? $heroDark : $heroLight,
+        "download_label" => $platform["label"] ?? null,
+    ]);
     exit;
 }
 
 $path = preg_replace("/[^A-Za-z0-9_\/-]/", "", $path);
+
+if ($path === "download")
+{
+    handle_download();
+}
 
 $file = __DIR__ . "/pages/" . $path . ".md";
 

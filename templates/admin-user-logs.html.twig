@@ -1,0 +1,64 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Directory user logs" %}
+
+{% set content %}
+<h1>Directory user logs</h1>
+
+{% include "admin-nav.html.twig" %}
+
+<form action="admin/user-logs" method="get">
+  <p>
+    <input type="text" name="q" value="{{ search }}" maxlength="100" placeholder="Name, username, ID, plugin or version">
+    <button type="submit">Search</button>
+    {% if search %}<a href="admin/user-logs">Show all</a>{% endif %}
+  </p>
+</form>
+
+{% if missing %}
+<p>No archive log yet, or PHP can't read <code>directory/data/archive.jsonl</code>.</p>
+{% else %}
+<p>{{ total }} {{ total == 1 ? 'connection' : 'connections' }}{{ search ? ' matching "' ~ search ~ '"' }}, newest first. Times are UTC.</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Display name</th>
+      <th>Username</th>
+      <th>Identifier</th>
+      <th>Service</th>
+      <th>Skymu version</th>
+      <th>Connected</th>
+      <th>Disconnected</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in entries %}
+    <tr>
+      <td data-label="Display name">{{ e.display_name }}</td>
+      <td data-label="Username">{{ e.username }}</td>
+      <td data-label="Identifier">{{ e.identifier }}</td>
+      <td data-label="Service">{{ e.plugin }}</td>
+      <td data-label="Skymu version">{{ e.skymu_build_version }} {{ e.skymu_build_codename }}</td>
+      <td data-label="Connected">{{ e.connected }}</td>
+      <td data-label="Disconnected">{{ e.disconnected ?: 'Not recorded' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">Nothing found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if pages > 1 %}
+<p>
+  {% if page_number > 1 %}<a href="admin/user-logs?q={{ search|url_encode }}&amp;p={{ page_number - 1 }}">&larr; Newer</a> &nbsp;{% endif %}
+  Page {{ page_number }} of {{ pages }}
+  {% if page_number < pages %}&nbsp; <a href="admin/user-logs?q={{ search|url_encode }}&amp;p={{ page_number + 1 }}">Older &rarr;</a>{% endif %}
+</p>
+{% endif %}
+{% endif %}
+{% endset %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}

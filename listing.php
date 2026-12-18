@@ -17,6 +17,10 @@ $twig = new Environment(new FilesystemLoader(__DIR__ . "/templates"), [
     "cache" => false
 ]);
 
+require __DIR__ . "/styleselect.php";
+$twig->addGlobal("style", choose_style(__DIR__ . "/css"));
+
+
 function not_found()
 {
     http_response_code(404);

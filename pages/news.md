@@ -1,5 +1,11 @@
 # Updates from *The Skymu Times*
 
+## WPF to Avalonia
+
+*Authored by Sam (OmegaAOL) -- December 7, 2026*
+
+As of version 0.5, Skymu has been ported from a mixture of mostly WPF albeit with substantial native Win32 components (context menu, menu bar, scrollbar, tray icon, WinMM, and more), to pure Avalonia. This brings performance and code quality improvements in addition to allowing us to introduce a new Native Theme that styles Avalonia controls after Win32/MacOS/GDI3 ones. The other benefits of Avalonia are of course, native AOT compliation support and cross-platform support. Yes, Skymu now runs on Windows, MacOS and Linux!
+
 ## Users Of This Fork, Beware
 
 *Authored by Sam (OmegaAOL) -- November 9, 2026*
@@ -18,7 +24,7 @@ CONGRATULATIONS everybody on 1,600 Discord members! This is a real milestone, es
 
 Skymu development has been extremely inactive, owing to the fact that we're all busy with school, college and work. Almost no major codebase changes or additions have been made in around two months. However, a big release is coming that will feature several advancements, among them simultaenous multiprotocol mode (being able to use your Discord, Matrix and Whatsapp accounts all at the same time from a singular UI) and a littany of bugfixes and incremental improvements, such as GUI support for deleting, editing, and replying to messages. 
 
-A new developer joined the Skymu team: WowInceptionGood. He's responsible for the creation of the Skymu Nightly / Beta installation system and has been involved with Skymu development for some time before his addition to the team in an official capacity. On the other hand, nilFinx has retired due to severe and irreconcilable disagreements with the entire rest of the Skymu team regarding her vocal support of certain drawings of minors - which we absolutely refuse to endorse.
+A new developer joined the Skymu team: WowInceptionGood. He's responsible for the creation of the Skymu Nightly / Beta installation system and has been involved with Skymu development for some time before his addition to the team in an official capacity. On the other hand, nilFinx has retired due to severe disagreements with the Skymu team regarding certain viewpoints which we refuse to endorse.
 
 PatrickTBP has also returned to Skymu development in his full capacity as a founding member of the project after he and Omega reconciled following a misunderstanding and falling-out. Jim has also rejoined the project, reprising his former role as a developer. Things are now all rainbows and sunshine over in Skymu land, but development is going at the pace of molasses as you're aware: we could use some help... If you'd like to contribute, get in touch *or just file a pull request!* We appreciate you all!
 

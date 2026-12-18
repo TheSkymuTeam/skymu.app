@@ -1,0 +1,8 @@
+<div class="suggestion" id="a{{ ad.id }}">
+  <h3><a href="ads/{{ ad.id }}">{{ ad.name }}</a></h3>
+  <p class="suggestion-meta">By <strong>{{ ad.creator }}</strong>{% if ad.team %} <span class="tag tag-team">Team</span>{% endif %} &middot; submitted <time datetime="{{ ad.datetime }}">{{ ad.date }}</time></p>
+  {% include "ads-flairs.html.twig" %}
+  {% include "ads-previews.html.twig" %}
+  {% include "ads-votes.html.twig" with {from: 'list', my_vote: my_votes[ad.id]|default(0)} %}
+  <p class="suggestion-comments"><a href="ads/{{ ad.id }}#comments">{{ ad.comment_count }} {{ ad.comment_count == 1 ? 'comment' : 'comments' }}</a></p>
+</div>

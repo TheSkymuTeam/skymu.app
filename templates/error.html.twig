@@ -1,0 +1,22 @@
+{% extends "base.html.twig" %}
+
+{% block title %}
+{{ code }} - {{ title }}
+{% endblock %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}
+
+{% block body_class %}inner error{% endblock %}
+
+{% block sky %}
+<div id="error-stage">
+   <h1 id="error-code">Error {{ code }}</h1>
+   <p id="error-message">{{ message }}</p>
+   <a class="hero-button hero-button-alt" href="/">Back to home page</a>
+</div>
+{% include "footer.html.twig" %}
+{% endblock %}
+
+{% block footer %}{% endblock %}

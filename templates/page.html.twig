@@ -4,8 +4,13 @@
 {{ page }}
 {% endblock %}
 
-{% block content %}
+{% block body_class %}inner{% endblock %}
+
+{% block sky %}
 <div id="page-content" class="page-container">
 {{ content|raw }}
 </div>
+{% include "footer.html.twig" %}
 {% endblock %}
+
+{% block footer %}{% endblock %}

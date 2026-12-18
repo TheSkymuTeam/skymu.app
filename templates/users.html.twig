@@ -1,0 +1,50 @@
+{% extends "page.html.twig" %}
+
+{% set page = query ? "Search: " ~ query : "Online users" %}
+
+{% set content %}
+<h1>{{ query ? 'Search results' : 'Online users' }}</h1>
+
+<form action="users/search" method="get" id="user-search">
+  <p>
+    <input type="text" name="q" value="{{ query }}" maxlength="100">
+    <input type="submit" value="Search">
+    {% if query %}<a href="users">Show all</a>{% endif %}
+  </p>
+</form>
+
+{% if error %}
+<p>{{ error }}</p>
+{% else %}
+<p>{{ count }} {{ count == 1 ? 'user' : 'users' }} {{ query ? 'matching "' ~ query ~ '"' : 'online' }}.</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Display name</th>
+      <th>Username</th>
+      <th>Service</th>
+      <th>Skymu version</th>
+      <th>Connected</th>
+      <th>Online for</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td data-label="Display name">{{ u.display_name }}</td>
+      <td data-label="Username">{{ u.username }}</td>
+      <td data-label="Service">{{ u.plugin }}</td>
+      <td data-label="Skymu version">{{ u.version }}</td>
+      <td data-label="Connected">{{ u.connected }}</td>
+      <td data-label="Online for">{{ u.online_for }}</td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="6">{{ query ? 'No users found.' : 'Nobody is online right now.' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endset %}

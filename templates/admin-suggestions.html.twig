@@ -1,0 +1,78 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Manage suggestions" %}
+
+{% set content %}
+<h1>Manage suggestions</h1>
+
+{% if done %}
+<div class="notice">{{ done }}</div>
+{% endif %}
+
+{% include "admin-nav.html.twig" %}
+
+<p><a href="suggestions">View public page</a> &nbsp; <a href="suggestions/submit">Post a suggestion</a></p>
+
+{% for s in suggestions %}
+<div class="suggestion">
+  <h3>{{ s.title }}</h3>
+  <p class="suggestion-meta">Suggested by <strong>{{ s.suggestor }}</strong>{% if s.team %} <span class="tag tag-team">Team</span>{% endif %} on <time datetime="{{ s.datetime }}">{{ s.date }}</time> &middot; &#9650; {{ s.upvotes }} &#9660; {{ s.downvotes }}</p>
+  <p class="suggestion-body">{{ s.body }}</p>
+
+  <form class="suggestion-admin" action="admin/suggestions?p={{ current }}" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="id" value="{{ s.id }}">
+    <label>Category
+      <select name="category">
+        {% if not s.category %}<option value="">Uncategorised</option>{% endif %}
+        {% for slug, label in categories %}
+        <option value="{{ slug }}"{{ s.category == slug ? ' selected' }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority">
+        <option value="">None</option>
+        {% for p in priorities %}
+        <option value="{{ p }}"{{ s.priority == p ? ' selected' }}>{{ p|capitalize }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Assigned to <input type="text" name="assigned_to" value="{{ s.assigned_to }}" maxlength="50"></label>
+    <label><input type="checkbox" name="added" value="1"{{ s.added ? ' checked' }}> Added</label>
+    <label>In version <input type="text" name="added_version" value="{{ s.added_version }}" maxlength="30" size="8"></label>
+    <button type="submit" name="action" value="save">Save</button>
+    <button type="submit" name="action" value="delete" onclick="return confirm('Delete this suggestion for good?');">Delete</button>
+  </form>
+
+  {% if s.comments %}
+  <details>
+    <summary>Comments ({{ s.comments|length }})</summary>
+    {% for c in s.comments %}
+    <form class="suggestion-admin" action="admin/suggestions?p={{ current }}" method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="id" value="{{ c.id }}">
+      <p class="suggestion-meta"><strong>{{ c.name }}</strong>{% if c.team %} <span class="tag tag-team">Team</span>{% endif %} on {{ c.date }}</p>
+      <p class="suggestion-body">{{ c.body }}</p>
+      <button type="submit" name="action" value="delete_comment" onclick="return confirm('Delete this comment for good?');">Delete comment</button>
+    </form>
+    {% endfor %}
+  </details>
+  {% endif %}
+</div>
+{% else %}
+<p>No suggestions yet.</p>
+{% endfor %}
+
+{% if pages > 1 %}
+<p>
+  {% if current > 1 %}<a href="admin/suggestions?p={{ current - 1 }}">&larr; Newer</a> &nbsp;{% endif %}
+  Page {{ current }} of {{ pages }}
+  {% if current < pages %}&nbsp; <a href="admin/suggestions?p={{ current + 1 }}">Older &rarr;</a>{% endif %}
+</p>
+{% endif %}
+{% endset %}
+
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+{% endblock %}

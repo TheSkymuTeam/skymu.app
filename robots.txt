@@ -1,0 +1,109 @@
+# Skymu Automated Bots and Web Crawler Interaction Rules
+# Generally, all human-initiated crawlers such as AI agents or tools, as well as 
+# search engines and the Internet Archive are allowed. SEO scrapers or commercial
+# scrapers are denied.
+
+
+# =====================================
+# ALLOW SEARCH ENGINES
+# =====================================
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# =====================================
+# ALLOW AI CRAWLERS
+# =====================================
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# =====================================
+# ALLOW INTERNET ARCHIVE
+# =====================================
+
+User-agent: ia_archiver
+Allow: /
+
+# =====================================
+# ALLOW COMMON CRAWL
+# =====================================
+
+User-agent: CCBot
+Allow: /
+
+# =====================================
+# BLOCK COMMERCIAL SEO SCRAPERS
+# =====================================
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: SemrushBot-SA
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: SEOkicks
+Disallow: /
+
+User-agent: Sistrix
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+User-agent: SerpstatBot
+Disallow: /
+
+# =====================================
+# SITEMAP
+# =====================================
+
+Sitemap: https://www.skymu.app/sitemap.xml

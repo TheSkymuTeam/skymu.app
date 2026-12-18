@@ -1,0 +1,50 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Suggestions" %}
+
+{% set content %}
+<h1>Suggestions</h1>
+
+<p>Ideas for Skymu from the community. <a href="suggestions/submit{{ category and category != 'none' ? '?category=' ~ category }}">Submit a suggestion</a></p>
+
+<p class="suggestion-filter">
+  <a href="suggestions?sort={{ sort }}"{% if not category %} class="current"{% endif %}>All</a>
+  {% for slug, label in categories %}
+  <a href="suggestions?sort={{ sort }}&amp;category={{ slug }}"{% if category == slug %} class="current"{% endif %}>{{ label }} ({{ counts[slug]|default(0) }})</a>
+  {% endfor %}
+  {% if counts.none|default(0) %}
+  <a href="suggestions?sort={{ sort }}&amp;category=none"{% if category == 'none' %} class="current"{% endif %}>Uncategorised ({{ counts.none }})</a>
+  {% endif %}
+</p>
+
+<p class="suggestion-filter">
+  Sort by:
+  {% for key, label in sorts %}
+  <a href="suggestions?sort={{ key }}{{ category ? '&category=' ~ category }}"{% if sort == key %} class="current"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</p>
+
+{% for section in sections %}
+<h2>{{ section.label }}</h2>
+
+{% for s in section.suggestions %}
+{% include "suggestions-item.html.twig" %}
+{% else %}
+<p>No suggestions here yet.</p>
+{% endfor %}
+
+{% if not category and section.total > section.suggestions|length %}
+<p><a href="suggestions?sort={{ sort }}&amp;category={{ section.slug }}">View all {{ section.total }} in this category &rarr;</a></p>
+{% endif %}
+{% else %}
+<p>No suggestions yet. Be the first!</p>
+{% endfor %}
+
+{% if pages > 1 %}
+<p>
+  {% if current > 1 %}<a href="suggestions?sort={{ sort }}&amp;category={{ category }}&amp;p={{ current - 1 }}">&larr; Previous</a> &nbsp;{% endif %}
+  Page {{ current }} of {{ pages }}
+  {% if current < pages %}&nbsp; <a href="suggestions?sort={{ sort }}&amp;category={{ category }}&amp;p={{ current + 1 }}">Next &rarr;</a>{% endif %}
+</p>
+{% endif %}
+{% endset %}

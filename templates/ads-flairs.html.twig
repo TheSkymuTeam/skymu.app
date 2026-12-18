@@ -1,0 +1,5 @@
+<p class="suggestion-status">
+  <span class="tag tag-{{ ad.status }}">{{ ad.status|capitalize }}</span>
+  <span class="tag tag-format">{{ ad.format_label }}</span>
+  {% for size in ad.sizes %}<span class="tag tag-size">{{ size }}</span>{% endfor %}
+</p>

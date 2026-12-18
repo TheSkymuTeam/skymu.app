@@ -1,0 +1,59 @@
+{% extends "page.html.twig" %}
+
+{% set page = "Submit an ad" %}
+
+{% set content %}
+<h1>Submit an ad</h1>
+
+<p>Everything below, including your images, will be shown publicly while the Skymu Team reviews your ad. Please read the <a href="adguidelines">ad guidelines</a> first. <a href="ads">Back to all ad submissions</a></p>
+
+<ul>
+  <li>Sizes: <strong>650x90</strong>, <strong>640x420</strong> and <strong>300x250</strong> pixels. Upload at least one; more is better.</li>
+  <li>Format: <strong>PNG</strong> or <strong>GIF</strong> (animated is fine). Use the same format for every size.</li>
+  <li>Each file must be <strong>1 MB or smaller</strong>.</li>
+</ul>
+
+{% if errors %}
+<div class="notice" role="alert">
+  {% for error in errors %}<div>{{ error }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<form class="suggestion-form" action="ads/submit" method="post" enctype="multipart/form-data" accept-charset="UTF-8">
+  <p>
+    <label for="name">Ad name</label>
+    <input class="directory-textbox" type="text" id="name" name="name" value="{{ form.name }}" maxlength="{{ limits.name }}" required>
+  </p>
+  <p>
+    <label for="creator">Credit (shown as the ad's creator)</label>
+    <input class="directory-textbox" type="text" id="creator" name="creator" value="{{ form.creator }}" maxlength="{{ limits.creator }}" required>
+  </p>
+  <p>
+    <label for="link">Link (where the ad takes people)</label>
+    <input class="directory-textbox" type="url" id="link" name="link" value="{{ form.link }}" maxlength="{{ limits.link }}" placeholder="https://" required>
+  </p>
+  {% for size in sizes %}
+  <p>
+    <label for="image_{{ size }}">{{ size }} image (PNG or GIF)</label>
+    <input type="file" id="image_{{ size }}" name="image_{{ size }}" accept="image/png,image/gif">
+  </p>
+  {% endfor %}
+  <p>
+    <label for="notes">Notes for the team (optional)</label>
+    <textarea class="directory-textbox" id="notes" name="notes" rows="4" maxlength="{{ limits.notes }}">{{ form.notes }}</textarea>
+  </p>
+  {% if csrf %}
+  <p>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label><input type="checkbox" name="team" value="1"{{ asTeam ? ' checked' }}> Post as team member</label>
+  </p>
+  {% endif %}
+  <p class="suggestion-trap" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+  </p>
+  <p>
+    <input class="directory-button" type="submit" value="Submit ad">
+  </p>
+</form>
+{% endset %}

@@ -33,7 +33,7 @@ A lot of services have long privacy policies, usually because they handle and co
 ### Why 
 
 - To populate the user directory so other people can search a list of active Skymu users, functionality that was available in Skype.
-- We do not store or retain this information. It is purged the minute you close Skymu.
+- We do not sell or do anything malicious with this information!
 - You would have specifically chosen (opted in) to provide this data. Anonymizing user info is enabled by default to protect user privacy.
 - This data is also publicly available at https://skymu.app/users
 

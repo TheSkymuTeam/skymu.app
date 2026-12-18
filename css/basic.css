@@ -1,0 +1,293 @@
+
+/* ==========================================
+   Basic Skymu Layout
+   CSS1-compatible layout properties
+   ========================================== */
+
+/* General */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    background-color: white;
+    color: black;
+}
+
+img {
+    border: 0;
+}
+
+/* Navigation */
+
+#topnav {
+    width: 100%;
+    padding: 10px 0;
+}
+
+#logo {
+    float: left;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+#logo img {
+    width: auto;
+    height: auto;
+}
+
+#topnav-inner {
+    margin-left: 150px;
+}
+
+#topnav-inner ul {
+    margin: 0;
+    padding: 10px;
+    text-align: right;
+}
+
+#topnav-inner li {
+    display: inline;
+    margin-left: 10px;
+}
+
+#topnav-inner a {
+    display: inline;
+}
+
+/* Hero */
+
+#hero {
+    width: 100%;
+    padding: 40px 0;
+    text-align: center;
+}
+
+#hero-inner {
+    width: 90%;
+    margin: 0 auto;
+}
+
+#hero-inner h1 {
+    margin: 0 0 20px 0;
+}
+
+#hero-inner img {
+    width: 50%;
+    height: auto;
+    margin: 20px auto;
+}
+
+#hero-inner p {
+    width: 80%;
+    margin: 20px auto;
+}
+
+.hero-button {
+    margin: 10px;
+    padding: 10px;
+}
+
+/* Directory search */
+
+#searchbar {
+    width: 100%;
+    padding: 30px 0;
+    text-align: center;
+}
+
+#searchbar-inner {
+    width: 90%;
+    margin: 0 auto;
+}
+
+#searchbar-inner p {
+    width: 80%;
+    margin: 15px auto;
+}
+
+.searchbox-form {
+    margin: 20px auto;
+}
+
+.directory-textbox {
+    width: 300px;
+    padding: 5px;
+}
+
+.directory-button {
+    padding: 5px 10px;
+}
+
+/* Main content */
+
+#wrap {
+    width: 90%;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+#wrap h2 {
+    margin: 25px 0;
+}
+
+.features {
+    width: 100%;
+    overflow: hidden;
+    margin: 25px 0 40px 0;
+}
+
+.feature-block {
+    float: left;
+    width: 46%;
+    margin: 0 2% 25px 2%;
+}
+
+.feature-block h3 {
+    margin: 0 0 10px 0;
+}
+
+.feature-block p {
+    margin: 0;
+}
+
+.notice {
+    width: 96%;
+    margin: 30px 0 0 0;
+    padding: 2%;
+}
+
+/* Footer */
+
+#footer {
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+}
+
+#footer-badges {
+    margin: 15px auto;
+}
+
+#footer-badges a {
+    margin: 0 5px;
+}
+
+#copyright {
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* Automatic dark mode */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: black;
+        color: white;
+    }
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 768px) {
+
+    /* Navigation */
+
+    #topnav {
+        padding: 10px 0;
+    }
+
+    #logo {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0 auto 15px auto;
+        text-align: center;
+    }
+
+    #topnav-inner {
+        margin-left: 0;
+    }
+
+    #topnav-inner ul {
+        text-align: center;
+    }
+
+    #topnav-inner li {
+        margin: 5px;
+    }
+
+    /* Hero */
+
+    #hero {
+        padding: 30px 0;
+    }
+
+    #hero-inner {
+        width: 94%;
+    }
+
+    #hero-inner img {
+        width: 100%;
+    }
+
+    #hero-inner p {
+        width: 95%;
+    }
+
+    .hero-button {
+        margin: 5px;
+    }
+
+    /* Directory search */
+
+    #searchbar {
+        padding: 25px 0;
+    }
+
+    #searchbar-inner {
+        width: 94%;
+    }
+
+    #searchbar-inner p {
+        width: 95%;
+    }
+
+    .directory-textbox {
+        width: 90%;
+        margin-bottom: 8px;
+    }
+
+    .directory-button {
+        margin-top: 5px;
+    }
+
+    /* Main content */
+
+    #wrap {
+        width: 94%;
+        padding: 20px 0;
+    }
+
+    .feature-block {
+        float: none;
+        width: 96%;
+        margin: 0 2% 25px 2%;
+    }
+
+    .notice {
+        width: 96%;
+        padding: 2%;
+    }
+
+    /* Footer */
+
+    #copyright {
+        width: 94%;
+    }
+}

@@ -1,0 +1,8 @@
+<form class="suggestion-votes" action="ads/{{ ad.id }}/vote" method="post">
+  <input type="hidden" name="from" value="{{ from }}">
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <input type="hidden" name="status" value="{{ status }}">
+  <input type="hidden" name="p" value="{{ current|default(1) }}">
+  <button type="submit" name="vote" value="up" class="vote{{ my_vote == 1 ? ' vote-on' }}" aria-pressed="{{ my_vote == 1 ? 'true' : 'false' }}" aria-label="Upvote">&#9650; {{ ad.upvotes }}</button>
+  <button type="submit" name="vote" value="down" class="vote{{ my_vote == -1 ? ' vote-on' }}" aria-pressed="{{ my_vote == -1 ? 'true' : 'false' }}" aria-label="Downvote">&#9660; {{ ad.downvotes }}</button>
+</form>

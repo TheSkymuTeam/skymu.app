@@ -1,3 +1,5 @@
+Options -Indexes
+
 RewriteEngine On
 RewriteBase /
 
@@ -6,22 +8,68 @@ RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteCond %{HTTP_HOST} !^localhost [NC]
 RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [R=301,L]
 
+# GitHub repo browser
+RewriteRule ^repo(/.*)?$ repobrowser.php [L,QSA]
+
 # Handle the root
 RewriteRule ^$ router.php [L,QSA]
 
+# .md pages to rendered versions
+RewriteRule ^pages/(.+)\.md$ /$1 [R=301,L]
+
 # Shortlinks
-RewriteRule ^(d|discord)/?$ https://discord.gg/kKpeKrzWbr [R=301,L]
-RewriteRule ^(r|repo|repository|gh|github)/?$ https://github.com/TheSkymuTeam/Skymu [R=301,L]
+RewriteRule ^(d|discord|Diddy-epstein-hangout-UwU)/?$ https://discord.gg/kKpeKrzWbr [R=301,L]
+RewriteRule ^(gh|github)/?$ https://github.com/TheSkymuTeam/Skymu [R=301,L]
+RewriteRule ^(sl)/?$ https://github.com/randomNinja64/Skylarping [R=301,L]
 RewriteRule ^(dn|donate|kofi|chest)/?$ /donations [R=301,L]
-RewriteRule ^(d|download|get|windows)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu.Installer.exe [R=301,L]
-RewriteRule ^(b|beta|nightly|based)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/beta-build.zip [R=301,L]
-RewriteRule ^(c)/?$ /contact [R=301,L]
-RewriteRule ^(u|users|directory)/?$ https://skymu.kier.ovh/users [R=301,L]
+RewriteRule ^(aeromu)/?$ https://github.com/OmegaAOL/Aeromu/releases/latest/download/aeromu-setup.exe [R=302,L]
+RewriteRule ^(windows)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu.Installer.exe [R=302,L]
+RewriteRule ^(b|beta|based|actionbuilds)/?$ /nightly [R=302,L]
+RewriteRule ^(c)/?$ /contact [R=301,L] 
+RewriteRule ^u/?$ /users [R=301,L]
+RewriteRule ^users(/search)?/?$ users.php [L,QSA]
 RewriteRule ^(sa|skyaeris)/?$ https://archive.org/details/skyaeris [R=301,L]
 RewriteRule ^(o|omega)/?$ https://omegaaol.github.io [R=301,L]
 
+# Admin panel
+RewriteRule ^suggestions/admin/?$ /admin/suggestions [R=301,L]
+RewriteRule ^admin(/(suggestions|user-logs|ad-submissions|ads|page-editor|release(/(callback|setup))?))?/?$ admin/admin.php [L,QSA]
+
+# Ad submissions
+RewriteRule ^ads(/submit|/[0-9]+(/vote)?|/image/[0-9]+/[0-9]+x[0-9]+)?/?$ ads/board.php [L,QSA]
+
+# Suggestions
+RewriteRule ^suggestions(/submit|/api/(list|submit|batchsubmit)|/[0-9]+(/vote)?)?/?$ suggestions/suggestions.php [L,QSA]
+
+# Never serve database files (the folders' own .htaccess files block them too)
+RewriteRule \.sqlite - [NC,F,L]
+
+# Never serve the password hash folder (it has its own .htaccess too)
+RewriteRule ^pwhashes(/|$) - [F,L]
+
+# Nightly downloads
+RewriteRule ^(nightly/windows/x64|download/windows)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-Windows-x64-Installer.zip [R=302,L]
+RewriteRule ^(nightly/windows/x86)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-Windows-x86-Installer.zip [R=302,L]
+RewriteRule ^(nightly/windows/ARM64)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-Windows-ARM64-Installer.zip [R=302,L]
+RewriteRule ^(nightly/macos/intel|download/macos/x64)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-MacOS-Intel-DMG.zip [R=302,L]
+RewriteRule ^(nightly/macos/silicon|download/macos/arm64)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-MacOS-AppleSilicon-DMG.zip [R=302,L]
+RewriteRule ^(nightly/linux/amd64|download/linux/x64)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-Linux-AMD64-AppImage.zip [R=302,L]
+RewriteRule ^(nightly/linux/arm64)/?$ https://nightly.link/TheSkymuTeam/Skymu/workflows/ci-build/master/Skymu-Linux-ARM64-AppImage.zip [R=302,L]
+
+# Release downloads
+RewriteRule ^(download/windows/x64|download/windows)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu.Installer.x64.exe [R=302,L]
+RewriteRule ^(download/windows/x86)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu.Installer.x86.exe [R=302,L]
+RewriteRule ^(download/windows/ARM64)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu.Installer.ARM64.exe [R=302,L]
+RewriteRule ^(download/macos/intel|download/macos/x64)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu-macOS-Intel.dmg [R=302,L]
+RewriteRule ^(download/macos/silicon|download/macos/arm64)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu-macOS-AppleSilicon.dmg [R=302,L]
+RewriteRule ^(download/linux/amd64|download/linux/x64)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu-x86_64.AppImage [R=302,L]
+RewriteRule ^(download/linux/arm64)/?$ https://github.com/TheSkymuTeam/Skymu/releases/latest/download/Skymu-aarch64.AppImage [R=302,L]
+
 # Old legal
 RewriteRule ^legal/AGPLv3/?$ /license [R=301,L]
+RewriteRule ^licenses/agpl-3.0/?$ /license [R=301,L]
+RewriteRule ^licenses/gpl-3.0/?$ /license [R=301,L]
+RewriteRule ^licenses/gpl-2.0/?$ /license [R=301,L]
 RewriteRule ^legal/licenses/[^/]+\.txt/?$ /license [R=301,L]
 RewriteRule ^legal/license\.txt/?$ /license [R=301,L]
 RewriteRule ^license\.txt/?$ /license [R=301,L]
@@ -38,6 +86,19 @@ RewriteRule ^wiki(/.*)?$ $1 [R=301,L]
 RewriteRule ^skypehome/.*$ /home [R=301,L]
 RewriteRule ^rewrite/?$ / [R=301,L]
 RewriteRule ^skyaeris/information\.txt/?$ https://archive.org/details/skyaeris [R=301,L]
+RewriteRule ^(omega/epicness)/?$ /epicness [R=302,L]
+RewriteRule ^userver(?:/(.*))?$ /directory/$1 [L,QSA]
+
+# User server PHP
+RewriteRule ^directory/(?!server\.php$).*$ directory/server.php [QSA,L]
+
+# Styled directory listings (folders without their own index file)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteRule ^ listing.php [L,QSA]
+
+RewriteRule ^([2345][0-9]{2})/?$ error.php?code=$1 [L,QSA]
 
 # Don't rewrite existing files or directories
 RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -48,16 +109,16 @@ RewriteRule ^ - [L]
 RewriteRule . router.php [L,QSA]
 
 # HTTP error redirects
-ErrorDocument 400 error.php
-ErrorDocument 401 error.php
-ErrorDocument 403 error.php
-ErrorDocument 404 error.php
-ErrorDocument 405 error.php
-ErrorDocument 408 error.php
-ErrorDocument 410 error.php
-ErrorDocument 429 error.php
-ErrorDocument 500 error.php
-ErrorDocument 501 error.php
-ErrorDocument 502 error.php
-ErrorDocument 503 error.php
-ErrorDocument 504 error.php
+ErrorDocument 400 /error.php
+ErrorDocument 401 /error.php
+ErrorDocument 403 /error.php
+ErrorDocument 404 /error.php
+ErrorDocument 405 /error.php
+ErrorDocument 408 /error.php
+ErrorDocument 410 /error.php
+ErrorDocument 429 /error.php
+ErrorDocument 500 /error.php
+ErrorDocument 501 /error.php
+ErrorDocument 502 /error.php
+ErrorDocument 503 /error.php
+ErrorDocument 504 /error.php

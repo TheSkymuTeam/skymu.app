@@ -8,11 +8,10 @@ This repository holds our website, as seen at https://www.skymu.app. A major rew
 
 ## Browser compatibility
 * Google Chrome 1.0 and above.
-* Mozilla Firefox 2.0 and above.
+* Mozilla Firefox 1.0 and above.
   * Older versions untested
-* Internet Explorer 7 and above.
-  * IE6 has not been tested, IE5 is confirmed to have layout bugs.
-* Netscape Navigator 9.0 and above.
+* Internet Explorer 5.5 and above.
+* Netscape Navigator 8.0 and above.
   * Older versions untested
 * Opera 12.0 and above.
   * Older versions untested

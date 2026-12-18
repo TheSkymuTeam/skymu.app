@@ -1,0 +1,10 @@
+# The database lives in this folder. Never let anyone download it.
+<FilesMatch "(?i)\.sqlite">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
